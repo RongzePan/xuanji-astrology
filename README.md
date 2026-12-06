@@ -292,9 +292,11 @@ macOS 安装包**无法在 Windows 上生成**——Apple 的 DMG 封装与签�
 
 **工作流技术说明**：
 
-- 运行器为 `macos-14`（Apple Silicon 原生），产物为 arm64 架构，兼容 M1/M2/M3/M4/M5 全系芯片；
+- 运行器为 `macos-15`（Apple Silicon / arm64 原生），产物为 arm64 架构，兼容 M1/M2/M3/M4/M5 全系芯片；`macos-14` 镜像已于 2026-11-02 退役，请勿再使用该标签；
 - 构建脚本位于 `.github/workflows/build-macos.yml`，已配置 `CSC_IDENTITY_AUTO_DISCOVERY=false` 以适配未签名交付；
+- 产物为 `.dmg`（拖拽安装）与 `.zip`（便于分发），打包为 Actions 制品 `xuanji-macos-arm64`；
 - 制品保留 30 天后自动清理，请及时下载并转存。
+- 仓库为 **Private**（保密项目）；GitHub 私有仓库的 macOS 标准运行器按 10 倍分钟计费，Free 计划每月 2000 分钟额度折合约 200 分钟 macOS 构建时间，单次构建约 3–8 分钟。
 
 ### 9.6 桌面端本地构建（开发者用）
 
