@@ -1,0 +1,14 @@
+node_modules/
+dist/
+release/
+.vite/
+*.local
+.DS_Store
+npm-debug.log*
+verify-result.json
+packed-verify-result.json
+.idea/
+
+.workbuddy/
+
+.da/
