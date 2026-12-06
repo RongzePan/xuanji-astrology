@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>玄机阁 · 传统命理文化体验</title>
+<link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#">
+      <span class="logo-mark">玄</span>
+      <span>玄机阁</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#types">看看体系</a>
+      <a href="#form">起一卦</a>
+      <a href="#history">我的记录</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div>
+      <span class="badge">传统命理 · 随便看看</span>
+      <h1>有些事，<br /><span class="accent">换个老办法看看</span></h1>
+      <p>
+        八字、紫微、星盘、六爻、梅花易数。它们来自不同传统，但都在试着回答同一个问题：人是怎么回事。
+        这里不替你下结论，只是给你一个看事情的角度。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#types">先看看它们是什么</a>
+        <a class="btn btn-outline" href="#form">直接起一卦</a>
+      </div>
+    </div>
+
+    <aside class="hero-card">
+      <div class="hero-card-top">
+        <strong>今天</strong>
+        <span id="todayText"></span>
+      </div>
+      <div class="fortune-grid">
+        <div class="fortune-item">
+          <strong>蓝</strong>
+          <span>理性 · 沟通</span>
+        </div>
+        <div class="fortune-item">
+          <strong>紫</strong>
+          <span>直觉 · 创造</span>
+        </div>
+        <div class="fortune-item">
+          <strong>金</strong>
+          <span>秩序 · 收获</span>
+        </div>
+      </div>
+      <p class="small">颜色只是主题，不代表什么运势。</p>
+    </aside>
+  </section>
+
+  <section id="types" class="section">
+    <div class="section-head">
+      <div>
+        <h2>先挑一个看看</h2>
+        <p>点开卡片，会看到它是什么、适合问什么。不着急起盘。</p>
+      </div>
+    </div>
+
+    <div class="type-grid" id="typeGrid">
+      <button type="button" class="type-card" data-type="bazi">
+        <span class="type-icon">命</span>
+        <strong>八字</strong>
+        <span>四柱干支 · 五行</span>
+      </button>
+      <button type="button" class="type-card" data-type="ziwei">
+        <span class="type-icon">紫</span>
+        <strong>紫微斗数</strong>
+        <span>十二宫 · 星曜</span>
+      </button>
+      <button type="button" class="type-card" data-type="xingpan">
+        <span class="type-icon">星</span>
+        <strong>西洋星盘</strong>
+        <span>行星 · 宫位 · 相位</span>
+      </button>
+      <button type="button" class="type-card" data-type="liuyao">
+        <span class="type-icon">卦</span>
+        <strong>六爻</strong>
+        <span>铜钱摇卦 · 六亲</span>
+      </button>
+      <button type="button" class="type-card" data-type="meihua">
+        <span class="type-icon">梅</span>
+        <strong>梅花易数</strong>
+        <span>取象 · 体用</span>
+      </button>
+      <button type="button" class="type-card" data-type="constellation">
+        <span class="type-icon">座</span>
+        <strong>星座速读</strong>
+        <span>太阳星座 · 关键词</span>
+      </button>
+    </div>
+
+    <div id="introBox" class="intro-shell">
+      点上面的卡片，先看看每种体系在讲什么。想直接起盘的话，往下滑也可以。
+    </div>
+  </section>
+
+  <section id="form" class="section">
+    <div class="section-head">
+      <div>
+        <h2>填点信息</h2>
+        <p>不用注册，信息只留在你自己的浏览器里。</p>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <form id="calcForm">
+        <div class="field">
+          <label for="name">姓名 / 昵称</label>
+          <input id="name" placeholder="可选，例如：小明" />
+        </div>
+
+        <div class="field">
+          <label for="gender">性别</label>
+          <select id="gender">
+            <option>女</option>
+            <option>男</option>
+            <option>其他 / 不便透露</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="birthDate">出生日期</label>
+          <input type="date" id="birthDate" required />
+        </div>
+
+        <div class="field">
+          <label for="birthTime">出生时间</label>
+          <input type="time" id="birthTime" required />
+        </div>
+
+        <div class="field">
+          <label for="place">出生地点</label>
+          <input id="place" placeholder="如：上海" />
+        </div>
+
+        <div class="field">
+          <label for="type">用哪个体系</label>
+          <select id="type" required>
+            <option value="" disabled selected>先选一个</option>
+            <option value="bazi">八字</option>
+            <option value="ziwei">紫微斗数</option>
+            <option value="xingpan">西洋星盘</option>
+            <option value="liuyao">六爻</option>
+            <option value="meihua">梅花易数</option>
+            <option value="constellation">星座速读</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label for="question">想问的事（可选）</label>
+          <textarea id="question" rows="3" placeholder="比如：最近工作方向、和某个人的关系、想更了解自己……"></textarea>
+        </div>
+
+        <label class="consent full">
+          <input type="checkbox" id="consent" />
+          我知道这是文化体验，不当真。
+        </label>
+
+        <div class="form-actions full">
+          <button class="btn btn-primary" type="submit">看看结果</button>
+          <button class="btn btn-outline" type="reset">清空重填</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="resultSection" class="section hidden">
+    <div id="result"></div>
+  </section>
+
+  <section id="history" class="section">
+    <div class="section-head">
+      <div>
+        <h2>我的记录</h2>
+        <p>最近 8 次，存在浏览器本地。可以单条删，也可以清空。</p>
+      </div>
+      <button id="clearHistory" class="text-btn hidden" type="button">清空全部</button>
+    </div>
+    <div id="historyList" class="history-list"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    结果由简易规则生成，当个参考就好。不做医疗、法律、投资、情感等现实决策依据。
+    想认真排盘，建议找真正懂历法和体系的人。
+  </div>
+</footer>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
