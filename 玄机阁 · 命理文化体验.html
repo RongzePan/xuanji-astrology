@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>玄机阁 · 命理文化体验</title>
+<style>
+  :root {
+    --white: #ffffff;
+    --blue: #2f6fed;
+    --purple: #6b4eff;
+    --gold: #c9a227;
+    --gold-light: #f1d98a;
+    --ink: #1b1f3b;
+    --muted: #6b7280;
+    --bg: #f6f7ff;
+    --line: rgba(107, 78, 255, 0.16);
+    --shadow: 0 18px 50px rgba(47, 111, 237, 0.12);
+    --radius: 20px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      radial-gradient(circle at 8% 0%, rgba(47, 111, 237, 0.12), transparent 38%),
+      radial-gradient(circle at 92% 8%, rgba(107, 78, 255, 0.14), transparent 34%),
+      radial-gradient(circle at 50% 100%, rgba(201, 162, 39, 0.08), transparent 35%),
+      var(--bg);
+    min-height: 100vh;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .container {
+    width: min(1120px, calc(100% - 32px));
+    margin: 0 auto;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+
+  .logo-mark {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    color: #3b2f00;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    box-shadow: 0 8px 20px rgba(201, 162, 39, 0.28);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 26px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .nav-links a:hover { color: var(--purple); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 999px;
+    padding: 12px 22px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  }
+
+  .btn:hover { transform: translateY(-2px); }
+
+  .btn-primary {
+    color: var(--white);
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    box-shadow: 0 12px 28px rgba(47, 111, 237, 0.28);
+  }
+
+  .btn-outline {
+    color: var(--purple);
+    background: var(--white);
+    border: 1px solid var(--line);
+    box-shadow: 0 8px 18px rgba(47, 111, 237, 0.08);
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 42px;
+    align-items: center;
+    padding: 78px 0 58px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid rgba(201, 162, 39, 0.35);
+    background: rgba(255, 255, 255, 0.7);
+    color: #7a5d00;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .badge::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 5px rgba(201, 162, 39, 0.14);
+  }
+
+  .hero h1 {
+    margin: 20px 0 16px;
+    font-size: clamp(2.1rem, 4.6vw, 3.7rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+
+  .accent {
+    background: linear-gradient(100deg, var(--blue), var(--purple) 55%, var(--gold));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero p {
+    margin: 0;
+    max-width: 620px;
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 15px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .hero-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    padding: 24px;
+  }
+
+  .hero-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: linear-gradient(90deg, var(--blue), var(--purple), var(--gold));
+  }
+
+  .hero-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin: 6px 0 20px;
+  }
+
+  .fortune-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .fortune-item {
+    border-radius: 15px;
+    padding: 14px 10px;
+    text-align: center;
+    background: linear-gradient(180deg, #f8f9ff, #ffffff);
+    border: 1px solid rgba(47, 111, 237, 0.1);
+  }
+
+  .fortune-item strong {
+    display: block;
+    font-size: 18px;
+    color: var(--purple);
+    margin-bottom: 5px;
+  }
+
+  .fortune-item span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .small {
+    margin: 16px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .section { padding: 34px 0; }
+
+  .section-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  .section-head h2 {
+    margin: 0 0 6px;
+    font-size: clamp(1.45rem, 2.4vw, 2rem);
+  }
+
+  .section-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .type-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+  }
+
+  .type-card {
+    text-align: left;
+    padding: 18px;
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid var(--line);
+    cursor: pointer;
+    transition: 0.22s ease;
+    font: inherit;
+    color: var(--ink);
+  }
+
+  .type-card:hover,
+  .type-card.active {
+    transform: translateY(-3px);
+    border-color: rgba(107, 78, 255, 0.5);
+    box-shadow: 0 16px 34px rgba(107, 78, 255, 0.14);
+  }
+
+  .type-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 14px;
+    color: var(--white);
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    box-shadow: 0 8px 18px rgba(47, 111, 237, 0.22);
+  }
+
+  .type-card strong {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 15px;
+  }
+
+  .type-card span {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .form-card {
+    border-radius: 26px;
+    padding: 26px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+
+  form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .field { display: grid; gap: 8px; }
+
+  .field.full,
+  .form-actions.full,
+  .consent.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #333856;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    border: 1px solid rgba(47, 111, 237, 0.18);
+    border-radius: 13px;
+    background: #fbfcff;
+    color: var(--ink);
+    padding: 12px 13px;
+    font: inherit;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  textarea { resize: vertical; }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px rgba(47, 111, 237, 0.1);
+  }
+
+  .consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  .consent input {
+    width: auto;
+    margin-top: 3px;
+    accent-color: var(--purple);
+  }
+
+  .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 4px;
+  }
+
+  .hidden { display: none !important; }
+
+  .result-card {
+    overflow: hidden;
+    border-radius: 26px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+
+  .result-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 28px;
+    color: var(--white);
+    background:
+      radial-gradient(circle at 90% 10%, rgba(241, 217, 138, 0.34), transparent 28%),
+      linear-gradient(135deg, #2657c9, var(--blue) 42%, var(--purple));
+  }
+
+  .result-kicker {
+    color: var(--gold-light);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+  }
+
+  .result-head h2 {
+    margin: 9px 0 8px;
+    font-size: clamp(1.35rem, 3vw, 2rem);
+  }
+
+  .result-head p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .seal {
+    flex: 0 0 auto;
+    width: 68px;
+    height: 68px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 2px solid var(--gold-light);
+    color: var(--gold-light);
+    font-size: 28px;
+    font-weight: 900;
+    box-shadow: inset 0 0 0 5px rgba(241, 217, 138, 0.12);
+  }
+
+  .result-body { padding: 26px; }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .metric {
+    padding: 14px;
+    border-radius: 15px;
+    background: #f8f9ff;
+    border: 1px solid rgba(47, 111, 237, 0.1);
+  }
+
+  .metric span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 7px;
+  }
+
+  .metric strong {
+    color: var(--purple);
+    font-size: 16px;
+  }
+
+  .interpretation h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+  }
+
+  .interpretation p,
+  .interpretation li {
+    color: #4b526f;
+    line-height: 1.8;
+    font-size: 14px;
+  }
+
+  .interpretation ul {
+    margin: 12px 0 0;
+    padding-left: 20px;
+  }
+
+  .question {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-left: 3px solid var(--gold);
+    background: #fffaf0;
+    border-radius: 0 10px 10px 0;
+    font-size: 13px;
+  }
+
+  .notice {
+    margin-top: 20px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    color: #6f5a12;
+    background: #fffaf0;
+    border: 1px solid rgba(201, 162, 39, 0.22);
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .history-list {
+    display: grid;
+    gap: 12px;
+  }
+
+  .history-item {
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid var(--line);
+  }
+
+  .history-item > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .history-item strong { font-size: 14px; }
+
+  .history-item span {
+    padding: 3px 8px;
+    border-radius: 999px;
+    color: var(--purple);
+    background: rgba(107, 78, 255, 0.09);
+    font-size: 11px;
+  }
+
+  .history-item p {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .history-item small {
+    color: #9aa0b4;
+    font-size: 11px;
+  }
+
+  .empty {
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+    color: var(--muted);
+    border: 1px dashed rgba(107, 78, 255, 0.25);
+    border-radius: 16px;
+    font-size: 13px;
+  }
+
+  footer {
+    margin-top: 42px;
+    padding: 28px 0 40px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  @media (max-width: 780px) {
+    .hero { grid-template-columns: 1fr; padding-top: 48px; }
+    .nav-links { display: none; }
+    form { grid-template-columns: 1fr; }
+    .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .result-head { align-items: flex-start; }
+    .seal { width: 56px; height: 56px; font-size: 22px; }
+  }
+
+  @media (max-width: 460px) {
+    .container { width: min(100% - 22px, 1120px); }
+    .hero-actions .btn { width: 100%; }
+    .fortune-grid { grid-template-columns: 1fr; }
+    .metrics { grid-template-columns: 1fr; }
+    .form-card, .result-body { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#">
+      <span class="logo-mark">玄</span>
+      <span>玄机阁</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#types">测算体系</a>
+      <a href="#form">开始起盘</a>
+      <a href="#history">我的记录</a>
+    </nav>
+    <a class="btn btn-outline" href="#form">开始体验</a>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div>
+      <span class="badge">白 · 蓝 · 紫 · 金 主题</span>
+      <h1>以传统文化为镜，<br /><span class="accent">观照自我与当下</span></h1>
+      <p>
+        八字、紫微、西洋星盘、六爻与梅花易数，来自不同的文化体系。
+        本页面以现代网页交互呈现这些传统概念，结果仅为文化娱乐演示，
+        不构成现实决策依据。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#form">开始一次推演</a>
+        <a class="btn btn-outline" href="#types">了解测算体系</a>
+      </div>
+    </div>
+
+    <aside class="hero-card">
+      <div class="hero-card-top">
+        <strong>今日灵感</strong>
+        <span id="todayText"></span>
+      </div>
+      <div class="fortune-grid">
+        <div class="fortune-item">
+          <strong>蓝</strong>
+          <span>理性 · 沟通</span>
+        </div>
+        <div class="fortune-item">
+          <strong>紫</strong>
+          <span>直觉 · 创造</span>
+        </div>
+        <div class="fortune-item">
+          <strong>金</strong>
+          <span>秩序 · 收获</span>
+        </div>
+      </div>
+      <p class="small">颜色与文案仅作界面主题展示，不代表真实运势判断。</p>
+    </aside>
+  </section>
+
+  <section id="types" class="section">
+    <div class="section-head">
+      <div>
+        <h2>选择测算体系</h2>
+        <p>点击卡片会自动填入下方表单，可选择你最感兴趣的一种。</p>
+      </div>
+    </div>
+
+    <div class="type-grid" id="typeGrid">
+      <button type="button" class="type-card active" data-type="bazi">
+        <span class="type-icon">命</span>
+        <strong>八字排盘</strong>
+        <span>四柱干支 · 五行流转</span>
+      </button>
+      <button type="button" class="type-card" data-type="ziwei">
+        <span class="type-icon">紫</span>
+        <strong>紫微斗数</strong>
+        <span>十二宫 · 星曜组合</span>
+      </button>
+      <button type="button" class="type-card" data-type="xingpan">
+        <span class="type-icon">星</span>
+        <strong>西洋星盘</strong>
+        <span>行星 · 宫位 · 相位</span>
+      </button>
+      <button type="button" class="type-card" data-type="liuyao">
+        <span class="type-icon">卦</span>
+        <strong>六爻占卜</strong>
+        <span>铜钱摇卦 · 六亲用神</span>
+      </button>
+      <button type="button" class="type-card" data-type="meihua">
+        <span class="type-icon">梅</span>
+        <strong>梅花易数</strong>
+        <span>取象起卦 · 体用互变</span>
+      </button>
+      <button type="button" class="type-card" data-type="constellation">
+        <span class="type-icon">座</span>
+        <strong>星座速读</strong>
+        <span>太阳星座 · 关键词</span>
+      </button>
+    </div>
+  </section>
+
+  <section id="form" class="section">
+    <div class="section-head">
+      <div>
+        <h2>起盘信息</h2>
+        <p>填写基础信息，生成一份演示推演结果。所有记录仅保存在你的浏览器本地。</p>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <form id="calcForm">
+        <div class="field">
+          <label for="name">姓名 / 昵称</label>
+          <input id="name" placeholder="可选，例如：小明" />
+        </div>
+
+        <div class="field">
+          <label for="gender">性别</label>
+          <select id="gender">
+            <option>女</option>
+            <option>男</option>
+            <option>其他 / 不便透露</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="birthDate">出生日期</label>
+          <input type="date" id="birthDate" required />
+        </div>
+
+        <div class="field">
+          <label for="birthTime">出生时间</label>
+          <input type="time" id="birthTime" required />
+        </div>
+
+        <div class="field">
+          <label for="place">出生地点</label>
+          <input id="place" placeholder="如：上海" />
+        </div>
+
+        <div class="field">
+          <label for="type">测算体系</label>
+          <select id="type">
+            <option value="bazi">八字排盘</option>
+            <option value="ziwei">紫微斗数</option>
+            <option value="xingpan">西洋星盘</option>
+            <option value="liuyao">六爻占卜</option>
+            <option value="meihua">梅花易数</option>
+            <option value="constellation">星座速读</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label for="question">想问的问题 / 备注</label>
+          <textarea id="question" rows="3" placeholder="例如：近期事业方向、人际关系、自我观察……"></textarea>
+        </div>
+
+        <label class="consent full">
+          <input type="checkbox" id="consent" />
+          我了解本页面为文化娱乐演示，不构成现实决策依据。
+        </label>
+
+        <div class="form-actions full">
+          <button class="btn btn-primary" type="submit">开始推演</button>
+          <button class="btn btn-outline" type="reset">重置</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="resultSection" class="section hidden">
+    <div id="result"></div>
+  </section>
+
+  <section id="history" class="section">
+    <div class="section-head">
+      <div>
+        <h2>我的记录</h2>
+        <p>最近 8 次演示记录，保存在当前浏览器的 localStorage 中。</p>
+      </div>
+    </div>
+    <div id="historyList" class="history-list"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    免责声明：本站为前端技术演示与文化娱乐示例，所有“推演结果”均由模拟规则生成，
+    不具备科学预测能力，也不构成医疗、法律、投资、情感等现实决策建议。
+    如需真实传统排盘，请咨询具备相应知识背景的专业人士。
+  </div>
+</footer>
+
+<script>
+  const typeMeta = {
+    bazi: { title: "八字排盘", seal: "命", desc: "四柱干支" },
+    ziwei: { title: "紫微斗数", seal: "紫", desc: "十二宫星曜" },
+    xingpan: { title: "西洋星盘", seal: "星", desc: "行星与宫位" },
+    liuyao: { title: "六爻占卜", seal: "卦", desc: "六亲与用神" },
+    meihua: { title: "梅花易数", seal: "梅", desc: "体用互变" },
+    constellation: { title: "星座速读", seal: "座", desc: "太阳星座" }
+  };
+
+  const tianGan = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
+  const diZhi = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
+  const wuXing = ["木", "火", "土", "金", "水"];
+  const colors = ["月白", "天青", "靛蓝", "紫罗兰", "鎏金", "银灰", "朱砂"];
+  const guaNames = [
+    "乾为天", "坤为地", "水雷屯", "山水蒙", "水天需", "天水讼", "地水师", "水地比",
+    "风天小畜", "天泽履", "地天泰", "天地否", "天火同人", "火天大有", "地山谦", "雷地豫",
+    "泽雷随", "山风蛊", "地泽临", "风地观", "火雷噬嗑", "山火贲", "山地剥", "地雷复",
+    "天雷无妄", "山天大畜", "山雷颐", "泽风大过", "坎为水", "离为火", "泽山咸", "雷风恒",
+    "天山遁", "雷天大壮", "火地晋", "地火明夷", "风火家人", "火泽睽", "水山蹇", "雷水解",
+    "山泽损", "风雷益", "泽天夬", "天风姤", "泽地萃", "地风升", "泽水困", "水风井",
+    "泽火革", "火风鼎", "震为雷", "艮为山", "风山渐", "雷泽归妹", "雷火丰", "火山旅",
+    "巽为风", "兑为泽", "风水涣", "水泽节", "风泽中孚", "雷山小过", "水火既济", "火水未济"
+  ];
+
+  const typeGrid = document.getElementById("typeGrid");
+  const typeSelect = document.getElementById("type");
+  const form = document.getElementById("calcForm");
+  const resultSection = document.getElementById("resultSection");
+  const resultBox = document.getElementById("result");
+  const historyList = document.getElementById("historyList");
+  const HISTORY_KEY = "xuanji-demo-history";
+
+  document.getElementById("todayText").textContent =
+    new Date().toLocaleDateString("zh-CN", {
+      month: "long",
+      day: "numeric",
+      weekday: "short"
+    });
+
+  // 类型卡片选择
+  typeGrid.addEventListener("click", (event) => {
+    const card = event.target.closest(".type-card");
+    if (!card) return;
+
+    document.querySelectorAll(".type-card").forEach((item) => {
+      item.classList.toggle("active", item === card);
+    });
+
+    typeSelect.value = card.dataset.type;
+    document.getElementById("form").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  typeSelect.addEventListener("change", () => {
+    document.querySelectorAll(".type-card").forEach((card) => {
+      card.classList.toggle("active", card.dataset.type === typeSelect.value);
+    });
+  });
+
+  form.addEventListener("reset", () => {
+    resultSection.classList.add("hidden");
+    resultBox.innerHTML = "";
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    if (!document.getElementById("consent").checked) {
+      alert("请先勾选“我了解本页面为文化娱乐演示”。");
+      return;
+    }
+
+    const data = {
+      name: document.getElementById("name").value.trim() || "有缘人",
+      gender: document.getElementById("gender").value,
+      birthDate: document.getElementById("birthDate").value,
+      birthTime: document.getElementById("birthTime").value,
+      place: document.getElementById("place").value.trim() || "未填写地点",
+      type: typeSelect.value,
+      question: document.getElementById("question").value.trim()
+    };
+
+    const generated = generateResult(data);
+    renderResult(data, generated);
+    saveHistory({
+      name: data.name,
+      typeTitle: typeMeta[data.type].title,
+      summary: generated.summary,
+      time: new Date().toLocaleString("zh-CN", { hour12: false })
+    });
+
+    resultSection.classList.remove("hidden");
+    resultSection.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  function hashText(text) {
+    let hash = 2166136261;
+    for (let i = 0; i < text.length; i++) {
+      hash ^= text.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    return Math.abs(hash);
+  }
+
+  function seededRandom(seed) {
+    let state = seed % 2147483647;
+    if (state <= 0) state += 2147483646;
+    return function () {
+      state = (state * 16807) % 2147483647;
+      return (state - 1) / 2147483646;
+    };
+  }
+
+  function getSunSign(date) {
+    const boundaries = [
+      [1, 20, "水瓶座"], [2, 19, "双鱼座"], [3, 21, "白羊座"],
+      [4, 20, "金牛座"], [5, 21, "双子座"], [6, 22, "巨蟹座"],
+      [7, 23, "狮子座"], [8, 23, "处女座"], [9, 23, "天秤座"],
+      [10, 24, "天蝎座"], [11, 23, "射手座"], [12, 22, "摩羯座"]
+    ];
+    const month = date.getMonth() + 1;
+    const day = date.getDate();
+
+    for (const [m, d, sign] of boundaries) {
+      if (month === m && day < d) {
+        const prev = boundaries[(boundaries.findIndex(x => x[0] === m) + 11) % 12];
+        return prev[2];
+      }
+    }
+
+    let current = "摩羯座";
+    for (const [m, d, sign] of boundaries) {
+      if (month > m || (month === m && day >= d)) current = sign;
+    }
+    return current;
+  }
+
+  function getChineseZodiac(year) {
+    const animals = ["鼠", "牛", "虎", "兔", "龙", "蛇", "马", "羊", "猴", "鸡", "狗", "猪"];
+    return animals[((year - 4) % 12 + 12) % 12];
+  }
+
+  function generateResult(data) {
+    const seed = hashText([
+      data.name, data.gender, data.birthDate, data.birthTime, data.type, data.question
+    ].join("|"));
+
+    const rand = seededRandom(seed);
+    const pick = (arr) => arr[Math.floor(rand() * arr.length)];
+    const num = (min, max) => Math.floor(rand() * (max - min + 1)) + min;
+
+    const birth = new Date(data.birthDate + "T" + data.birthTime + ":00");
+    const sunSign = getSunSign(birth);
+    const zodiac = getChineseZodiac(birth.getFullYear());
+    const meta = typeMeta[data.type];
+
+    let metrics = [];
+    let summary = "";
+    let points = [];
+
+    if (data.type === "bazi") {
+      const pillars = Array.from({ length: 4 }, () => pick(tianGan) + pick(diZhi));
+      const dayMaster = pick(tianGan) + pick(wuXing);
+      const mainElement = pick(wuXing);
+
+      metrics = [
+        { label: "年柱", value: pillars[0] },
+        { label: "月柱", value: pillars[1] },
+        { label: "日柱", value: pillars[2] },
+        { label: "时柱", value: pillars[3] }
+      ];
+
+      summary = `演示排盘以${mainElement}气为观察线索，日主取“${dayMaster}”。整体呈现外柔内刚、重视秩序与成长的倾向。`;
+      points = [
+        `生肖参考：${zodiac}。`,
+        `优势提示：善于在变化中寻找结构，适合需要耐心与判断力的任务。`,
+        `注意提示：容易在“求稳”与“求变”之间反复，建议给重要决定设置明确期限。`,
+        `娱乐建议：今日可用蓝色或金色小物作为视觉提醒，帮助自己聚焦。`
+      ];
+    }
+
+    if (data.type === "ziwei") {
+      const stars = ["紫微", "天府", "太阳", "太阴", "武曲", "天同", "天机", "天梁"];
+      metrics = [
+        { label: "命宫", value: pick(diZhi) + "宫" },
+        { label: "主星", value: pick(stars) },
+        { label: "身宫", value: pick(diZhi) + "宫" },
+        { label: "四化", value: pick(["化禄", "化权", "化科", "化忌"]) }
+      ];
+      summary = `演示结果将命宫与${metrics[1].value}组合作为观察点，象征在人际与自我表达之间寻找平衡。`;
+      points = [
+        `主星气质：${metrics[1].value}常被联想为有主见、重承诺。`,
+        `宫位提示：${metrics[0].value}与${metrics[2].value}形成对照，适合观察“外在角色”和“内在需求”的差异。`,
+        `四化提示：${metrics[3].value}仅作文化符号展示，不代表真实吉凶。`,
+        `娱乐建议：把近期目标拆成一个可在 7 天内完成的小步骤。`
+      ];
+    }
+
+    if (data.type === "xingpan") {
+      metrics = [
+        { label: "太阳星座", value: sunSign },
+        { label: "月亮星座", value: pick(["白羊座", "金牛座", "双子座", "巨蟹座", "狮子座", "处女座", "天秤座", "天蝎座", "射手座", "摩羯座", "水瓶座", "双鱼座"]) },
+        { label: "上升星座", value: pick(["白羊座", "金牛座", "双子座", "巨蟹座", "狮子座", "处女座", "天秤座", "天蝎座", "射手座", "摩羯座", "水瓶座", "双鱼座"]) },
+        { label: "中天", value: pick(["事业导向", "关系导向", "创造导向", "学习导向", "服务导向"]) }
+      ];
+      summary = `太阳落在${metrics[0].value}，常被大众文化解读为重视${pick(["表达", "稳定", "探索", "连接", "秩序"])}。月亮与上升为演示随机值。`;
+      points = [
+        `太阳星座：${metrics[0].value}，关键词可取“${pick(["热情", "审慎", "好奇", "敏感", "果敢", "细致"])}”。`,
+        `月亮星座：${metrics[1].value}，可联想为情绪恢复方式与内在安全感来源。`,
+        `上升星座：${metrics[2].value}，常被用来描述第一印象与社交外壳。`,
+        `中天提示：${metrics[3].value}，适合作为职业观察的娱乐性标签。`
+      ];
+    }
+
+    if (data.type === "liuyao") {
+      metrics = [
+        { label: "本卦", value: pick(guaNames) },
+        { label: "变卦", value: pick(guaNames) },
+        { label: "动爻", value: "第" + num(1, 6) + "爻" },
+        { label: "用神", value: pick(["父母", "兄弟", "子孙", "妻财", "官鬼"]) }
+      ];
+      summary = `演示卦象由本卦“${metrics[0].value}”变为“${metrics[1].value}”，以${metrics[3].value}为观察用神，强调事情处于动态变化中。`;
+      points = [
+        `本卦提示：先观察当前局势，不急于一次性做完全部决定。`,
+        `变卦提示：变化后的方向可能更接近“${metrics[1].value}”所象征的主题。`,
+        `动爻提示：${metrics[2].value}仅作演示，不代表真实爻辞判断。`,
+        `娱乐建议：把问题写成一句可验证的小问题，再决定下一步行动。`
+      ];
+    }
+
+    if (data.type === "meihua") {
+      metrics = [
+        { label: "体卦", value: pick(guaNames) },
+        { label: "用卦", value: pick(guaNames) },
+        { label: "互卦", value: pick(guaNames) },
+        { label: "变卦", value: pick(guaNames) }
+      ];
+      summary = `梅花易数重视“取象”。演示以体卦“${metrics[0].value}”为主，用卦“${metrics[1].value}”为辅，观察内外关系。`;
+      points = [
+        `体卦：代表自身立场与资源。`,
+        `用卦：代表外部环境或所问之事。`,
+        `互卦：提示过程中的隐藏因素。`,
+        `变卦：提示可能的发展方向，仅供文化娱乐。`
+      ];
+    }
+
+    if (data.type === "constellation") {
+      metrics = [
+        { label: "太阳星座", value: sunSign },
+        { label: "生肖参考", value: zodiac },
+        { label: "幸运色", value: pick(colors) },
+        { label: "关键词", value: pick(["平衡", "探索", "专注", "连接", "更新"]) }
+      ];
+      summary = `你的太阳星座为${sunSign}。在大众星座文化中，它常被用来描述核心性格与表达方式。`;
+      points = [
+        `关键词：${metrics[3].value}。`,
+        `幸运色：${metrics[2].value}，可作为穿搭或桌面配色的娱乐参考。`,
+        `生肖参考：${zodiac}，属于中国传统纪年文化符号。`,
+        `提醒：星座速读只使用出生日期，信息量有限，不适合作为现实判断依据。`
+      ];
+    }
+
+    return { meta, metrics, summary, points };
+  }
+
+  function renderResult(data, generated) {
+    const { meta, metrics, summary, points } = generated;
+
+    resultBox.innerHTML = `
+      <div class="result-card">
+        <div class="result-head">
+          <div>
+            <span class="result-kicker">${escapeHTML(meta.title)} · 演示推演</span>
+            <h2>${escapeHTML(data.name)} 的${escapeHTML(meta.title)}结果</h2>
+            <p>
+              ${escapeHTML(data.birthDate)} ${escapeHTML(data.birthTime)} ·
+              ${escapeHTML(data.place)} · ${escapeHTML(data.gender)}
+            </p>
+          </div>
+          <div class="seal">${escapeHTML(meta.seal)}</div>
+        </div>
+        <div class="result-body">
+          <div class="metrics">
+            ${metrics.map((item) => `
+              <div class="metric">
+                <span>${escapeHTML(item.label)}</span>
+                <strong>${escapeHTML(item.value)}</strong>
+              </div>
+            `).join("")}
+          </div>
+          <div class="interpretation">
+            <h3>解读摘要</h3>
+            <p>${escapeHTML(summary)}</p>
+            <ul>
+              ${points.map((point) => `<li>${escapeHTML(point)}</li>`).join("")}
+            </ul>
+            ${data.question ? `
+              <p class="question">你的问题：${escapeHTML(data.question)}</p>
+            ` : ""}
+          </div>
+          <div class="notice">
+            此结果由前端演示规则生成，仅供娱乐与文化学习，不构成任何决策依据。
+            真实排盘需要专业算法、历法数据与人工解读。
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function getHistory() {
+    try {
+      const list = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+      return Array.isArray(list) ? list : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveHistory(entry) {
+    const list = getHistory();
+    list.unshift(entry);
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 8)));
+    renderHistory();
+  }
+
+  function renderHistory() {
+    const list = getHistory();
+
+    if (!list.length) {
+      historyList.innerHTML = `<p class="empty">暂无记录。完成一次演示推演后，记录会保存在这里。</p>`;
+      return;
+    }
+
+    historyList.innerHTML = list.map((item) => `
+      <div class="history-item">
+        <div>
+          <strong>${escapeHTML(item.name)}</strong>
+          <span>${escapeHTML(item.typeTitle)}</span>
+        </div>
+        <p>${escapeHTML(item.summary)}</p>
+        <small>${escapeHTML(item.time)}</small>
+      </div>
+    `).join("");
+  }
+
+  function escapeHTML(value) {
+    return String(value)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#039;");
+  }
+
+  renderHistory();
+</script>
+</body>
+</html>
